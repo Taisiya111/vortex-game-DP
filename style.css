@@ -247,6 +247,102 @@ body {
     object-fit: cover;
 }
 
+/* --- ДЕТАЛІ ГРИ (МОДАЛКА) --- */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 3000;
+}
+
+.details-card {
+    position: relative;
+    width: 800px !important;
+    max-width: 95%;
+    max-height: 90vh;
+    overflow-y: auto;
+    border: 1px solid var(--neon-blue);
+    background: #0d1117;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 30px rgba(0, 242, 255, 0.2);
+}
+
+.close-modal {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 2rem;
+    color: #555;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.close-modal:hover {
+    color: var(--neon-pink);
+}
+
+.details-body {
+    display: flex;
+    gap: 30px;
+    margin-top: 10px;
+}
+
+.details-main-img img {
+    width: 300px;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 242, 255, 0.3);
+}
+
+.details-info {
+    flex: 1;
+}
+
+.price-big {
+    font-size: 2rem;
+    color: var(--neon-blue);
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(0, 242, 255, 0.5);
+}
+
+.details-price-row {
+    margin-top: 30px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.neon-hr {
+    border: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--neon-blue), transparent);
+    margin: 30px 0;
+}
+
+.reviews-section h3 {
+    color: var(--neon-pink);
+    margin-bottom: 15px;
+}
+
+.review-item {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    border-left: 3px solid var(--neon-pink);
+}
+
+.glitch-text {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #fff;
+}
+
 /* --- ОНОВЛЕНА АДМІН-ПАНЕЛЬ --- */
 .admin-stats-grid {
     display: grid;
@@ -305,7 +401,7 @@ body {
     margin-top: 15px;
 }
 
-/* --- МОДАЛКА ТА КНОПКИ --- */
+/* --- КНОПКИ ТА ІНПУТИ --- */
 .neon-btn {
     background: var(--neon-blue);
     color: #000;
@@ -314,10 +410,13 @@ body {
     font-weight: bold;
     border-radius: 5px;
     cursor: pointer;
+    text-transform: uppercase;
+    transition: 0.3s;
 }
 
 .neon-btn:hover {
     box-shadow: 0 0 15px var(--neon-blue);
+    background: #fff;
 }
 
 input,
@@ -331,4 +430,23 @@ select {
     color: white;
     border-radius: 5px;
     box-sizing: border-box;
+    font-family: inherit;
+}
+
+input:focus, textarea:focus {
+    border-color: var(--neon-blue);
+    outline: none;
+    box-shadow: 0 0 5px var(--neon-blue);
+}
+
+/* --- АДАПТИВНІСТЬ --- */
+@media (max-width: 768px) {
+    .details-body {
+        flex-direction: column;
+        align-items: center;
+    }
+    .details-main-img img {
+        width: 100%;
+        height: auto;
+    }
 }

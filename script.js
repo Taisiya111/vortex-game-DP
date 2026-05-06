@@ -143,8 +143,9 @@ let users = JSON.parse(localStorage.getItem('vortex_users')) || [
 let currentUser = null;
 let cart = [];
 let isRegMode = false;
+let currentGameId = null; // Для відстеження відкритої гри в модалці
 
-// Функції
+// --- АВТОРИЗАЦІЯ ТА НАВІГАЦІЯ ---
 function toggleRegMode() {
     isRegMode = !isRegMode;
     document.getElementById('auth-mode-title').innerText = isRegMode ? "РЕЄСТРАЦІЯ" : "АВТОРИЗАЦІЯ";
@@ -191,13 +192,14 @@ function navigate(pageId) {
     if (pageId === 'admin') renderAdmin();
 }
 
+// --- МАГАЗИН ТА КАТАЛОГ ---
 function renderStore(data) {
     const grid = document.getElementById('catalog-grid');
     grid.innerHTML = data.map(g => `
         <div class="game-card">
-            <img src="${g.img}" onclick="viewGame(${g.id})">
+            <img src="${g.img}" onclick="openDetails(${g.id})" style="cursor:pointer">
             <div class="game-card-content">
-                <h4>${g.title}</h4>
+                <h4 onclick="openDetails(${g.id})" style="cursor:pointer">${g.title}</h4>
                 <div class="game-meta">⭐ ${g.rate} | ${g.genre}</div>
                 <div class="game-price-row">
                     <span class="price">${g.cost} ₴</span>
@@ -213,6 +215,37 @@ function renderStore(data) {
     `).join('');
 }
 
+// --- МОДАЛЬНЕ ВІКНО ДЕТАЛЕЙ (Твій новий код) ---
+function openDetails(gameId) {
+    const game = games.find(g => g.id === gameId);
+    if (!game) return;
+
+    currentGameId = gameId;
+
+    // Заповнюємо дані в модалці
+    document.getElementById('det-img').src = game.img;
+    document.getElementById('det-title').innerText = game.title;
+    document.getElementById('det-genre').innerText = game.genre;
+    document.getElementById('det-rate').innerText = game.rate;
+    document.getElementById('det-description').innerText = game.info || "Опис для цієї гри скоро з'явиться. Пориньте у незабутню атмосферу вже зараз!";
+    document.getElementById('det-cost').innerText = game.cost === 0 ? "FREE" : game.cost + " ₴";
+
+    // Показуємо модалку
+    document.getElementById('modal-details').classList.remove('hidden');
+}
+
+function closeDetails() {
+    document.getElementById('modal-details').classList.add('hidden');
+}
+
+function buyFromDetails() {
+    if (currentGameId) {
+        addToCart(currentGameId);
+        closeDetails();
+    }
+}
+
+// --- ФІЛЬТРИ ТА КОШИК ---
 function filterGames() {
     const text = document.getElementById('search-inp').value.toLowerCase();
     const genre = document.getElementById('filter-genre').value;
@@ -230,7 +263,10 @@ function sortGames(criteria) {
 function addToCart(id) {
     if (currentUser.library.includes(id)) return alert("Вже є в бібліотеці!");
     const game = games.find(g => g.id === id);
-    if (!cart.find(x => x.id === id)) cart.push(game);
+    if (!cart.find(x => x.id === id)) {
+        cart.push(game);
+        alert("Додано в кошик!");
+    }
     updateHeader();
 }
 
@@ -242,10 +278,19 @@ function openCart() {
 }
 
 function checkout() {
-    cart.forEach(g => { currentUser.library.push(g.id); currentUser.history.push({title: g.title, date: new Date().toLocaleDateString(), price: g.cost}); });
-    cart = []; saveData(); updateHeader(); closeCart(); alert("Куплено!");
+    if (cart.length === 0) return alert("Кошик порожній!");
+    cart.forEach(g => { 
+        currentUser.library.push(g.id); 
+        currentUser.history.push({title: g.title, date: new Date().toLocaleDateString(), price: g.cost}); 
+    });
+    cart = []; 
+    saveData(); 
+    updateHeader(); 
+    closeCart(); 
+    alert("Дякуємо за покупку!");
 }
 
+// --- ПРОФІЛЬ ТА АДМІНКА ---
 function renderProfile() {
     document.getElementById('prof-ava').src = currentUser.ava;
     document.getElementById('prof-name').innerText = currentUser.u;
@@ -262,8 +307,22 @@ function toggleWish(id) {
 }
 
 function adminAddGame() {
-    const g = { id: Date.now(), title: document.getElementById('ad-title').value, cost: Number(document.getElementById('ad-cost').value), genre: document.getElementById('ad-genre').value, img: document.getElementById('ad-img').value, info: document.getElementById('ad-info').value, rate: 5.0 };
-    games.push(g); saveData(); renderAdmin();
+    const title = document.getElementById('ad-title').value;
+    if (!title) return alert("Введіть назву!");
+    
+    const g = { 
+        id: Date.now(), 
+        title: title, 
+        cost: Number(document.getElementById('ad-cost').value), 
+        genre: document.getElementById('ad-genre').value, 
+        img: document.getElementById('ad-img').value, 
+        info: document.getElementById('ad-info').value, 
+        rate: 5.0 
+    };
+    games.push(g); 
+    saveData(); 
+    renderAdmin();
+    alert("Гру додано!");
 }
 
 function renderAdmin() {
@@ -271,6 +330,11 @@ function renderAdmin() {
     document.getElementById('st-sales').innerText = users.reduce((s, u) => s + u.library.length, 0);
 }
 
-function saveData() { localStorage.setItem('vortex_games', JSON.stringify(games)); localStorage.setItem('vortex_users', JSON.stringify(users)); }
+// --- СИСТЕМНІ ФУНКЦІЇ ---
+function saveData() { 
+    localStorage.setItem('vortex_games', JSON.stringify(games)); 
+    localStorage.setItem('vortex_users', JSON.stringify(users)); 
+}
+
 function closeCart() { document.getElementById('modal-cart').classList.add('hidden'); }
 function logout() { location.reload(); }

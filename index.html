@@ -177,6 +177,41 @@
             </div>
         </div>
     </div>
+<div id="modal-details" class="modal hidden">
+    <div class="modal-content details-card">
+        <span class="close-modal" onclick="closeDetails()">&times;</span>
+        
+        <div class="details-body">
+            <div class="details-main-img">
+                <img id="det-img" src="" alt="">
+            </div>
+            
+            <div class="details-info">
+                <h2 id="det-title" class="glitch-text">Game Title</h2>
+                <div class="details-meta">
+                    <span id="det-genre">Genre</span> • 
+                    <span class="rating-star">★</span> <span id="det-rate">0.0</span>
+                </div>
+                <p id="det-description">Тут буде опис гри...</p>
+                <div class="details-price-row">
+                    <span id="det-cost" class="price-big">0 ₴</span>
+                    <button class="neon-btn" onclick="buyFromDetails()">У КОШИК</button>
+                </div>
+            </div>
+        </div>
+
+        <hr class="neon-hr">
+
+        <div class="reviews-section">
+            <h3>Відгуки користувачів</h3>
+            <div id="reviews-list">
+                <div class="review-item">
+                    <strong>CyberPlayer:</strong> "Гра просто вогонь! Рекомендую всім."
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 
     <script src="script.js"></script>
 </body>
