@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VORTEX PLATFORM</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="screen-login" class="auth-wrapper">
+        <div class="auth-container">
+            <h1 class="glitch">VORTEX</h1>
+            <div id="auth-box">
+                <h2 id="auth-mode-title">АВТОРИЗАЦІЯ</h2>
+                <input type="text" id="inp-user" placeholder="Логін">
+                <input type="password" id="inp-pass" placeholder="Пароль">
+                <div id="reg-fields" class="hidden">
+                    <input type="text" id="inp-avatar" placeholder="URL аватара (посилання)">
+                </div>
+                <button class="neon-btn" onclick="authAction()" id="btn-auth">УВІЙТИ</button>
+                <p onclick="toggleRegMode()" id="toggle-link">Немає акаунта? Створити</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="screen-main" class="hidden">
+        
+        <header class="vx-header">
+            <div class="vx-header-glow"></div> 
+            
+            <div class="vx-logo" onclick="navigate('store')">
+                <span class="vx-logo-v">V</span>ORTEX
+            </div>
+            
+            <div class="vx-search-container">
+                <div class="vx-search-wrapper">
+                    <div class="vx-search-icon">🔍</div>
+                    <input type="text" id="search-inp" placeholder="Пошук цифрових світів..." oninput="filterGames()">
+                    <select id="filter-genre" onchange="filterGames()">
+                        <option value="all">Усі жанри</option>
+                        <option value="Action">Action</option>
+                        <option value="RPG">RPG</option>
+                        <option value="Survival">Survival</option>
+                        <option value="Adventure">Adventure</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="vx-user-controls">
+                <div class="vx-action-icons">
+                    <div class="vx-icon-box" onclick="navigate('wishlist')" title="Обране">
+                        <span class="vx-icon">❤</span>
+                        <span id="wish-count" class="vx-counter">0</span>
+                    </div>
+                    <div class="vx-icon-box" onclick="openCart()" title="Кошик">
+                        <span class="vx-icon">🛒</span>
+                        <span id="cart-count" class="vx-counter">0</span>
+                    </div>
+                </div>
+                
+                <div class="vx-profile-button" onclick="navigate('profile')">
+                    <div class="vx-profile-info">
+                        <span id="header-name">ADMIN</span>
+                        <div class="vx-status-wrapper">
+                            <span class="vx-status-dot"></span>
+                            <span class="vx-online-status">ONLINE</span>
+                        </div>
+                    </div>
+                    <div class="vx-avatar-wrapper">
+                        <img id="header-ava" src="https://cdn-icons-png.flaticon.com/512/6024/6024190.png" alt="User">
+                    </div>
+                </div>
+            </div>
+            <div class="vx-bottom-line"></div> 
+        </header>
+
+        <div class="vx-sub-bar">
+            <div class="vx-sort-buttons">
+                <button class="vx-btn-sort" onclick="sortGames('rate')"><span>RANKING</span></button>
+                <button class="vx-btn-sort" onclick="sortGames('cost')"><span>PRICE</span></button>
+            </div>
+        </div>
+
+        <main>
+            <section id="page-store" class="page">
+                <div id="catalog-grid" class="game-grid"></div>
+            </section>
+
+            <section id="page-game-details" class="page hidden">
+                <button class="back-btn" onclick="navigate('store')">← Назад до магазину</button>
+                <div id="game-view"></div>
+            </section>
+
+            <section id="page-profile" class="page hidden">
+                <div class="profile-header">
+                    <img id="prof-ava" src="" class="large-ava">
+                    <div class="profile-info-text">
+                        <h2 id="prof-name"></h2>
+                        <p id="prof-role"></p>
+                        <div class="profile-actions">
+                            <button class="neon-btn admin-btn hidden" id="admin-link" onclick="navigate('admin')">АДМІН ПАНЕЛЬ</button>
+                            <button class="logout-btn" onclick="logout()">Вийти</button>
+                        </div>
+                    </div>
+                </div>
+                <hr class="neon-hr">
+                <h3>Моя бібліотека</h3>
+                <div id="library-grid" class="game-grid"></div>
+                <h3>Історія покупок</h3>
+                <div id="purchase-history"></div>
+            </section>
+
+            <section id="page-wishlist" class="page hidden">
+                <h2>Список бажаного ❤</h2>
+                <div id="wishlist-grid" class="game-grid"></div>
+            </section>
+
+            <section id="page-admin" class="page hidden">
+                <div class="admin-header-row">
+                    <h2>🛠️ <span class="glitch-text">Панель керування</span></h2>
+                </div>
+
+                <div class="admin-stats-grid">
+                    <div class="stats-card neon-border-blue">
+                        <div class="stats-icon">👥</div>
+                        <div class="stats-info">
+                            <h4>Користувачів</h4>
+                            <p id="st-users">0</p>
+                        </div>
+                    </div>
+                    <div class="stats-card neon-border-pink">
+                        <div class="stats-icon">🎮</div>
+                        <div class="stats-info">
+                            <h4>Продано ігор</h4>
+                            <p id="st-sales">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-main-layout">
+                    <div class="admin-form-col">
+                        <div class="admin-card">
+                            <h3>+ Додати нову гру</h3>
+                            <div class="add-game-form">
+                                <input type="text" id="ad-title" placeholder="Назва">
+                                <input type="number" id="ad-cost" placeholder="Ціна (₴)">
+                                <input type="text" id="ad-genre" placeholder="Жанр (Action, RPG...)">
+                                <input type="text" id="ad-img" placeholder="URL обкладинки">
+                                <textarea id="ad-info" placeholder="Короткий опис гри..."></textarea>
+                                <button class="neon-btn" style="width: 100%; margin-top: 10px;" onclick="adminAddGame()">ОПУБЛІКУВАТИ</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="admin-manage-col">
+                        <div class="admin-card">
+                            <h3>🎮 Управління каталогом</h3>
+                            <div id="admin-games-list" class="admin-list-container"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="modal-cart" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🛒 Кошик</h3>
+                <span class="close-modal" onclick="closeCart()">&times;</span>
+            </div>
+            <div id="cart-items"></div>
+            <div class="cart-footer">
+                <p>Разом: <span id="cart-total">0</span> ₴</p>
+                <button class="neon-btn checkout-btn" onclick="checkout()">ОФОРМИТИ</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
