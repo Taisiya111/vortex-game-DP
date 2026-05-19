@@ -337,6 +337,55 @@ body {
     border-left: 3px solid var(--neon-pink);
 }
 
+/* Блок відгуків */
+.reviews-divider {
+    border: 0;
+    height: 1px;
+    background: linear-gradient(to right, #00f3ff, #ff0055, transparent);
+    margin: 20px 0;
+}
+
+.reviews-section h3 {
+    color: #fff;
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#review-input {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid #00f3ff;
+    border-radius: 6px;
+    color: #fff;
+    padding: 10px;
+    font-family: inherit;
+    resize: none;
+    margin-bottom: 10px;
+    box-shadow: inset 0 0 5px rgba(0, 243, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+#review-input:focus {
+    outline: none;
+    border-color: #ff0055;
+    box-shadow: inset 0 0 10px rgba(255, 0, 85, 0.4), 0 0 10px rgba(255, 0, 85, 0.2);
+}
+
+.btn-review {
+    padding: 6px 15px !important;
+    font-size: 0.9rem !important;
+    background: #ff0055 !important;
+    box-shadow: 0 0 10px rgba(255, 0, 85, 0.5) !important;
+}
+
+.btn-review:hover {
+    background: #fff !important;
+    color: #000 !important;
+    box-shadow: 0 0 15px #ff0055 !important;
+}
+
 .glitch-text {
     text-transform: uppercase;
     letter-spacing: 2px;
@@ -449,4 +498,26 @@ input:focus, textarea:focus {
         width: 100%;
         height: auto;
     }
+}
+
+/* Робимо кнопку виходу червоним неоном */
+.btn-logout {
+    background: #ff0055 !important; /* Яскравий червоно-рожевий неон */
+    color: #ffffff !important;      /* Білий текст */
+    box-shadow: 0 0 15px rgba(255, 0, 85, 0.6); /* Червоне свічіння */
+    border: none;
+    padding: 8px 16px;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Ефект при наведенні мишкою */
+.btn-logout:hover {
+    background: #ffffff !important; /* Стає білою при наведенні */
+    color: #000000 !important;      /* Текст стає чорним */
+    box-shadow: 0 0 25px #ff0055;   /* Світиться яскравіше */
+    transform: scale(1.05);         /* Трохи збільшується */
 }

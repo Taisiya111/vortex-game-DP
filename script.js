@@ -1,141 +1,4 @@
-
-let games = [
-    {
-        id: 1,
-        title: "Grand Theft Auto V",
-        cost: 600,
-        genre: "Action",
-        rate: 4.8,
-        img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/271590/header.jpg",
-        info: "Легендарна гра про злочинний світ Лос-Сантоса."
-    },
-    {
-        id: 2,
-        title: "Cyberpunk 2077",
-        cost: 900,
-        genre: "RPG",
-        rate: 4.5,
-        img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1091500/header.jpg",
-        info: "Пригоди у похмурому майбутньому Найт-Сіті."
-    },
-    {
-        id: 3,
-        title: "The Witcher 3: Wild Hunt",
-        cost: 500,
-        genre: "RPG",
-        rate: 4.9,
-        img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/292030/header.jpg",
-        info: "Геральт з Рівії шукає дитя призначення у величезному світі."
-    },
-    {
-        id: 4,
-        title: "Red Dead Redemption 2",
-        cost: 800,
-        genre: "Action",
-        rate: 4.9,
-        img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg",
-        info: "Епічна історія про життя на Дикому Заході."
-    },
-    {
-        id: 5,
-        title: "Minecraft",
-        cost: 400,
-        genre: "Survival",
-        rate: 4.7,
-        img: "https://www.minecraft.net/content/dam/games/minecraft/key-art/Minecraft-Vanilla-PMP_Key-Art_1080x1080.jpg",
-        info: "Будуйте, виживайте та досліджуйте нескінченні світи."
-    },
-    {
-        id: 6,
-        title: "Counter-Strike 2",
-        cost: 0,
-        genre: "Action",
-        rate: 4.3,
-        img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/730/header.jpg",
-        info: "Наступний етап легендарного тактичного шутера."
-    },
-    {
-        id: 7,
-        title: "Dota 2",
-        cost: 0,
-        genre: "Strategy",
-        rate: 4.2,
-        img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/570/header.jpg",
-        info: "Найпопулярніша MOBA гра у світі."
-    },
-    {
-        id: 8,
-        title: "Fortnite",
-        cost: 0,
-        genre: "Action",
-        rate: 4.4,
-        img: "https://cdn2.unrealengine.com/26br-evergreens-social-1920x1080-928019310.jpg",
-        info: "Королівська битва з будівництвом та яскравими івентами."
-    },
-    {
-        id: 9,
-        title: "Call of Duty: Warzone",
-        cost: 0,
-        genre: "Action",
-        rate: 4.1,
-        img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1962660/header.jpg",
-        info: "Масштабні битви в жанрі Battle Royale."
-    },
-    {
-        id: 10,
-        title: "Assassin’s Creed Valhalla",
-        cost: 1100,
-        genre: "Adventure",
-        rate: 4.5,
-        img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2208920/header.jpg",
-        info: "Станьте вікінгом та завоюйте Англію."
-    },
-    {
-        id: 11,
-        title: "Elden Ring",
-        cost: 1500,
-        genre: "RPG",
-        rate: 4.9,
-        img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg",
-        info: "Складна та прекрасна гра від творців Dark Souls."
-    },
-    {
-        id: 12,
-        title: "Hogwarts Legacy",
-        cost: 1300,
-        genre: "Adventure",
-        rate: 4.8,
-        img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1438300/header.jpg",
-        info: "Ваша власна історія у світі Гаррі Поттера."
-    },
-    {
-        id: 13,
-        title: "Resident Evil 4",
-        cost: 1200,
-        genre: "Survival",
-        rate: 4.9,
-        img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2050650/header.jpg",
-        info: "Рімейк культового хорору про виживання."
-    },
-    {
-        id: 14,
-        title: "God of War",
-        cost: 850,
-        genre: "Action",
-        rate: 4.9,
-        img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1593500/header.jpg",
-        info: "Кратос та Атрей у світі скандинавських міфів."
-    },
-    {
-        id: 15,
-        title: "FIFA 23",
-        cost: 700,
-        genre: "Sports",
-        rate: 4.0,
-        img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1811260/header.jpg",
-        info: "Найкращий футбольний симулятор року."
-    }
-];
+let games = [];
 let users = JSON.parse(localStorage.getItem('vortex_users')) || [
     { u: "admin", p: "1234", role: "admin", ava: "https://cdn-icons-png.flaticon.com/512/6024/6024190.png", library: [], wishlist: [], history: [] }
 ];
@@ -157,15 +20,51 @@ function toggleRegMode() {
 function authAction() {
     const u = document.getElementById('inp-user').value;
     const p = document.getElementById('inp-pass').value;
+
     if (isRegMode) {
-        if (u.length < 3) return alert("Логін короткий!");
-        const newUser = { u, p, role: "user", ava: document.getElementById('inp-avatar').value || "https://i.pravatar.cc/150", library: [], wishlist: [], history: [] };
-        users.push(newUser);
-        saveData();
-        toggleRegMode();
+        // --- РЕЖИМ РЕЄСТРАЦІЇ ---
+        if (u.length < 3) return alert("Логін занадто короткий!");
+        
+        const avatar = document.getElementById('inp-avatar').value || "https://i.pravatar.cc/150";
+
+        // Відправляємо дані на наш сервер Node.js
+        fetch('http://localhost:5000/api/register', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ 
+                username: u, 
+                email: u + "@vortex.com", // Тимчасово генеруємо email, бо в інпутах сайту його немає
+                password: p 
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.error) {
+                alert(data.error); // Якщо такий юзер уже є в базі, сервер поверне помилку
+            } else {
+                alert("Чудово! Реєстрація успішна!");
+                
+                // Зберігаємо також локально для підтримки працездатності старого коду профілю
+                const newUser = { u, p, role: "user", ava: avatar, library: [], wishlist: [], history: [] };
+                users.push(newUser);
+                saveData();
+                
+                toggleRegMode(); // Перемикаємо вікно на режим Входу
+            }
+        })
+        .catch(err => console.error('Помилка реєстрації на сервері:', err));
+
     } else {
+        // --- РЕЖИМ ВХОДУ (Авторизація) ---
         const user = users.find(x => x.u === u && x.p === p);
-        if (user) { currentUser = user; loginSuccess(); } else alert("Помилка входу!");
+        if (user) { 
+            currentUser = user; 
+            loginSuccess(); 
+        } else {
+            alert("Помилка входу! Перевірте логін або пароль.");
+        }
     }
 }
 
@@ -215,7 +114,7 @@ function renderStore(data) {
     `).join('');
 }
 
-// --- МОДАЛЬНЕ ВІКНО ДЕТАЛЕЙ (Твій новий код) ---
+// МОДАЛЬНЕ ВІКНО ДЕТАЛЕЙ
 function openDetails(gameId) {
     const game = games.find(g => g.id === gameId);
     if (!game) return;
@@ -230,7 +129,7 @@ function openDetails(gameId) {
     document.getElementById('det-description').innerText = game.info || "Опис для цієї гри скоро з'явиться. Пориньте у незабутню атмосферу вже зараз!";
     document.getElementById('det-cost').innerText = game.cost === 0 ? "FREE" : game.cost + " ₴";
 
-    // Показуємо модалку
+    document.getElementById('review-input').value = '';
     document.getElementById('modal-details').classList.remove('hidden');
 }
 
@@ -279,17 +178,61 @@ function openCart() {
 
 function checkout() {
     if (cart.length === 0) return alert("Кошик порожній!");
-    cart.forEach(g => { 
-        currentUser.library.push(g.id); 
-        currentUser.history.push({title: g.title, date: new Date().toLocaleDateString(), price: g.cost}); 
-    });
-    cart = []; 
-    saveData(); 
-    updateHeader(); 
-    closeCart(); 
-    alert("Дякуємо за покупку!");
-}
 
+    // Перевіряємо, чи користувач увійшов в акаунт
+    if (!currentUser) {
+        return alert("Будь ласка, авторизуйтеся перед покупкою!");
+    }
+
+    // Безпечно беремо ID користувача з бази або ставимо 1 для тесту
+    const userId = currentUser.id || 1; 
+
+    // Відправляємо замовлення на сервер
+    fetch('http://localhost:5000/api/checkout', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            userId: userId,
+            cartItems: cart
+        })
+    })
+    .then(response => {
+        if (!response.ok) {
+            throw new Error('Сервер повернув помилку при збереженні замовлення');
+        }
+        return response.json();
+    })
+    .then(data => {
+        if (data.error) {
+            alert(data.error);
+        } else {
+            // Оновлюємо локальну бібліотеку та історію
+            if (!currentUser.library) currentUser.library = [];
+            if (!currentUser.history) currentUser.history = [];
+
+            cart.forEach(g => { 
+                currentUser.library.push(g.id); 
+                currentUser.history.push({
+                    title: g.title, 
+                    date: new Date().toLocaleDateString(), 
+                    price: g.cost
+                }); 
+            });
+            
+            cart = []; 
+            saveData(); 
+            updateHeader(); 
+            closeCart(); 
+            alert("Дякуємо за покупку! Дані успішно збережено в MySQL 🎉");
+        }
+    })
+    .catch(err => {
+        console.error('Помилка при оформленні покупки:', err);
+        alert("Не вдалося зв'язатися з сервером. Перевірте, чи запущений Node.js сервер у терміналі!");
+    });
+}
 // --- ПРОФІЛЬ ТА АДМІНКА ---
 function renderProfile() {
     document.getElementById('prof-ava').src = currentUser.ava;
@@ -305,24 +248,51 @@ function toggleWish(id) {
     if (idx > -1) currentUser.wishlist.splice(idx, 1); else currentUser.wishlist.push(id);
     saveData(); updateHeader(); renderStore(games);
 }
-
 function adminAddGame() {
     const title = document.getElementById('ad-title').value;
     if (!title) return alert("Введіть назву!");
     
-    const g = { 
-        id: Date.now(), 
+    const newGame = { 
         title: title, 
-        cost: Number(document.getElementById('ad-cost').value), 
+        cost: Number(document.getElementById('ad-cost').value) || 0, 
         genre: document.getElementById('ad-genre').value, 
-        img: document.getElementById('ad-img').value, 
-        info: document.getElementById('ad-info').value, 
+        img: document.getElementById('ad-img').value || "https://via.placeholder.com/150", 
+        info: document.getElementById('ad-info').value || "", 
         rate: 5.0 
     };
-    games.push(g); 
-    saveData(); 
-    renderAdmin();
-    alert("Гру додано!");
+
+    // Відправляємо нову гру на бекенд, який запише її в MySQL
+    fetch('http://localhost:5000/api/games', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(newGame)
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.error) {
+            alert(data.error);
+        } else {
+            alert("Гру успішно додано в базу даних MySQL! 🎉");
+            
+            // Очищаємо поля форми
+            document.getElementById('ad-title').value = '';
+            document.getElementById('ad-cost').value = '';
+            document.getElementById('ad-img').value = '';
+            document.getElementById('ad-info').value = '';
+
+            // Заново завантажуємо оновлений список ігор з бази, щоб гра з'явилася на сайті
+            if (typeof fetchGamesFromServer === 'function') {
+                fetchGamesFromServer();
+            }
+            renderAdmin();
+        }
+    })
+    .catch(err => {
+        console.error('Помилка при додаванні гри:', err);
+        alert("Не вдалося зберегти гру на сервері. Перевірте, чи запущений сервер!");
+    });
 }
 
 function renderAdmin() {
@@ -335,6 +305,37 @@ function saveData() {
     localStorage.setItem('vortex_games', JSON.stringify(games)); 
     localStorage.setItem('vortex_users', JSON.stringify(users)); 
 }
+function closeCart() {
+    document.getElementById('modal-cart').classList.add('hidden');
+}
 
-function closeCart() { document.getElementById('modal-cart').classList.add('hidden'); }
-function logout() { location.reload(); }
+
+function fetchGamesFromServer() {
+    fetch('http://localhost:5000/api/games')
+        .then(response => {
+            if (!response.ok) throw new Error('Помилка мережі');
+            return response.json();
+        })
+        .then(data => {
+            games = data; // Записуємо отримані з бази ігри в наш порожній масив
+            console.log("Ігри успішно завантажені з MySQL:", games);
+            
+            // Запускаємо малювання карток на екрані
+            if (typeof renderStore === 'function') {
+                renderStore(games);
+            }
+        })
+        .catch(err => console.error("Не вдалося завантажити ігри:", err));
+}
+function logoutAction() {
+    currentUser = null;
+    cart = [];
+    document.getElementById('screen-main').classList.add('hidden');
+    document.getElementById('screen-login').classList.remove('hidden');
+    document.getElementById('admin-link').classList.add('hidden');
+    document.getElementById('inp-user').value = '';
+    document.getElementById('inp-pass').value = '';
+    alert("Ви вийшли з акаунта!");
+}
+// Автоматично запускаємо завантаження при відкритті сайту
+document.addEventListener('DOMContentLoaded', fetchGamesFromServer);

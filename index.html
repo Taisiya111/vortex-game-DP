@@ -101,11 +101,12 @@
                         <p id="prof-role"></p>
                         <div class="profile-actions">
                             <button class="neon-btn admin-btn hidden" id="admin-link" onclick="navigate('admin')">АДМІН ПАНЕЛЬ</button>
-                            <button class="logout-btn" onclick="logout()">Вийти</button>
+                          <button class="neon-btn btn-logout" onclick="logoutAction()">Вийти</button>
                         </div>
                     </div>
                 </div>
                 <hr class="neon-hr">
+                
                 <h3>Моя бібліотека</h3>
                 <div id="library-grid" class="game-grid"></div>
                 <h3>Історія покупок</h3>
@@ -177,6 +178,7 @@
             </div>
         </div>
     </div>
+
 <div id="modal-details" class="modal hidden">
     <div class="modal-content details-card">
         <span class="close-modal" onclick="closeDetails()">&times;</span>
@@ -199,6 +201,42 @@
                 </div>
             </div>
         </div>
+
+        <div id="modal-details" class="modal hidden">
+    <div class="modal-content details-card">
+        <span class="close-modal" onclick="closeDetails()">&times;</span>
+        
+        <div class="details-body">
+            <div class="details-main-img">
+                <img id="det-img" src="" alt="">
+            </div>
+            
+            <div class="details-info">
+                <h2 id="det-title" class="glitch-text">Game Title</h2>
+                <div class="details-meta">
+                    <span id="det-genre">Genre</span> • 
+                    <span class="rating-star">★</span> <span id="det-rate">0.0</span>
+                </div>
+                <p id="det-description">Тут буде опис гри...</p>
+                <div class="details-price-row">
+                    <span id="det-cost" class="price-big">0 ₴</span>
+                    <button class="neon-btn" onclick="buyFromDetails()">У КОШИК</button>
+                </div>
+
+                <hr class="reviews-divider">
+
+                <div class="reviews-section">
+                    <h3>Залишити відгук</h3>
+                    <textarea id="review-input" placeholder="Напишіть своє враження про гру..." rows="3"></textarea>
+                    <button class="neon-btn btn-review" onclick="sendReview()">Відправити</button>
+                    
+                    <div id="reviews-container"></div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
 
         <hr class="neon-hr">
 
